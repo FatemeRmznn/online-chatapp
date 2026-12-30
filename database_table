@@ -1,0 +1,17 @@
+CREATE DATABASE ChatApp ;
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY IDENTITY,
+    Username NVARCHAR(50) UNIQUE,
+    Password NVARCHAR(50)
+);
+
+CREATE TABLE Messages (
+    MessageID INT PRIMARY KEY IDENTITY,
+    SenderID INT,
+    ReceiverID INT,
+    Content NVARCHAR(MAX),
+    Timestamp DATETIME DEFAULT GETDATE(),
+    IsRead BIT DEFAULT 0,
+    FOREIGN KEY (SenderID) REFERENCES Users(UserID),
+    FOREIGN KEY (ReceiverID) REFERENCES Users(UserID)
+);
